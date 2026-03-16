@@ -1,39 +1,39 @@
-# TFG2024-AntonioPRaulS
-## TFG 2024 - Aplicación Móvil
+# Exergame - Critterons Capture
+## Mobile Application
 
-### Descripción del juego
+### Game Description
 
-El juego consiste en ir capturando y mejorando los critterons, unas pequeñas criaturas que alojaremos en nuestro hotel. 
-Para poder obtener nuevos critterons, así como entrenarlos y ampliar nuestras instalaciones, tendremos que desplazarnos mientras luchamos contra otros critterons y visitamos lugares de interes. 
-Los Critterons son criaturas únicas y el principal reclamo del juego, cada una con características propias.  Estos critterons cuentan con salud, estadísticas de ataque y defensa así como ataques especiales que se verán influenciados por el nivel que tengan. 
+The game consists of capturing and improving critterons, small creatures that you host in your hotel.
+To get new critterons, train them, and expand your facilities, you must move around while battling other critterons and visiting points of interest.
+Critterons are unique creatures and the main attraction of the game, each with its own traits. They have health, attack and defense stats, as well as special attacks that are influenced by their level.
 
-### Desarrollo
+### Development
 
-El juego esta desarrollado con el motor de Unity. Además para su uso también se ha desarrollado una API encargada de gestionar la base de datos. Estas usan SpringBoot para la API y MongoDB para la base de datos.
+The game is developed with the Unity engine. In addition, an API has been developed to manage the database. The API uses Spring Boot and the database uses MongoDB.
 
 
-## Despligue de API y juego
+## API and Game Deployment
 
-#### Base de datos en MongoDB
+#### MongoDB Database
 
-La base de datos se que se usa en el proyecto es **MongoDB**. Por ello que si queremos tener y usar la API ya desarrollada modificando lo mínimo se recomienda su uso. A través de MongoDB podremos tener los datos tanto en un entorno local o en línea. A continuación se hara una guía con los pasos que hay que seguir para configuración de esta base de datos. La guía se hará para tener los datos en local, pero se irán comentando las diferencias que tendremos que realizar si queremos que los datos estén linea.
+The database used in the project is **MongoDB**. Therefore, if you want to use the existing API with minimal changes, its use is recommended. With MongoDB you can have data both in a **local** or **online** environment. Below is a guide with the steps to configure this database. The guide is for having data locally, but the differences for having data online will be noted.
 
-Para mayor facilidad se recomienda la instalación de **MongoDB Compass**, que nos permite ver de una manera muy sencilla las conexiones que tenemos.
+For convenience, installing **MongoDB Compass** is recommended, as it lets you view your connections in a simple way.
 
-Primero tendremos que crear una nueva conexión y configurarla:
-Si nos encontramos en MongoDB Compass tendremos que darle al boton que nos permite crear una nueva conexión:
+First you need to create a new connection and configure it:
+If you are in MongoDB Compass, click the button that allows you to create a new connection:
 
 ![alt text](image-1.png)
 
-Y tras esto nos saldrá la siguiente pantalla:
+After that, the following screen will appear:
 
 ![alt text](image-2.png)
 
-En la URI deberemos poner o localhost con el puerto que se nos indica si vamos a querer los datos en local o la URI que nos proporciona MongoDB si queremos una base de datos en linea. En el segundo caso deberemos crearla desde la web de MongoDB. Al crear el cluster desde la web nos da la opción de poder vincularlo con MongoDB Compass, proporcionandonos la informacion que deberemos poner en la URI.
+In the URI you must enter either localhost with the port indicated if you want data locally, or the URI provided by MongoDB if you want an online database. In the second case you must create it from the MongoDB website. When creating the cluster from the website you are given the option to link it with MongoDB Compass, which provides the information to enter in the URI.
 
-Una vez configurada deberemos dar a "Save & Connect".
+Once configured, click "Save & Connect".
 
-Tras esto, podemos crear dentro de esa conexión la base de datos llamada "Game". Esta contendrá los siguientes directorios:
+After that, you can create within that connection a database named "Game". It will contain the following collections:
 
       - Critteron
       - GameInfo
@@ -42,108 +42,110 @@ Tras esto, podemos crear dentro de esa conexión la base de datos llamada "Game"
       - UserInfo
       - Mark
 
-En caso de no crearlas manualmente estas se crearán de manera automatica al insertar un dato.
+If you do not create them manually, they will be created automatically when you insert data.
 
-#### Conexión cliente - API
-Las conexiones del juego con el servidor se gestionan mediante una **API**. La ruta para acceder a esta API es **modificable**, y para ello, solo necesitas acceder al archivo `server_config.json` dentro de la carpeta `./Assets/Resources`del proyecto de Unity.
+#### Client – API Connection
 
-**Parámetros a configurar en el archivo `server_config.json`**:
+Connections between the game and the server are handled by an **API**. The **route** to access this API is **configurable**; for that you only need to open the file `server_config.json` inside the `./Assets/Resources` folder of the Unity project.
+
+**Parameters to configure in `server_config.json`**:
 
 - **`baseURL`**:  
-  Puede ser tanto `"http://localhost"` como una URL de internet. Define la dirección base del servidor.
+  Can be either `"http://localhost"` or an internet URL. It defines the base address of the server.
 
-- **`port`** *(opcional)*:  
-  Parámetro opcional. En caso de que la dirección se encuentre en un puerto personalizado dentro de la URL.
+- **`port`** *(optional)*:  
+  Optional. Use it when the address uses a custom port in the URL.
 
 - **`apiVersion`**:  
-  Define la versión de la API que se está utilizando, lo que permite cambiar fácilmente entre diferentes versiones de la misma.
+  Defines the API version in use, so you can switch easily between different versions.
 
-#### Conexión API - Base de Datos
-La base de datos a la que ataca la API pueden ser definidas dinámicamente. Para esto tenemos dos opciones, todos los archivos que se nombran aquí se encuentran en `DataBase\apiDinamica`.
+#### API – Database Connection
 
-**Definición manual**:
+The database the API connects to can be defined dynamically. There are two options; all files mentioned here are in `DataBase\apiDinamica`.
 
-1. Abrimos una consola como administrador, recomendamos situarnos en el directorio `DataBase\apiDinamica`.
-2. Creamos variables de entorno.
-     - Si es una base de datos en línea: definimos _MONGODB_URI_ y le asignamos la url de la base de datos.
-     - Si es una base de datos en local: definimos _MONGO_HOST_ y _MONGO_PORT_ y le asignamos el host y el puerto correspondientes.
-3. Lanzamos el (nombre-jar-línea).jar o (nombre-jar-local).jar según si lo hemos configurado para línea o local respectivamente.
+**Manual configuration**:
 
-Para generar un .jar usamos **Maven**, a través del siguiente comando por PowerShell: mvn clean package.
+1. Open a console as administrator; we recommend being in the directory `DataBase\apiDinamica`.
+2. Create environment variables.
+     - For an online database: set _MONGODB_URI_ to the database URL.
+     - For a local database: set _MONGO_HOST_ and _MONGO_PORT_ to the corresponding host and port.
+3. Run (nombre-jar-línea).jar or (nombre-jar-local).jar depending on whether you configured for online or local.
 
-Y para ejecutar el .jar usamos:  java -jar nombre.jar 
+To build a .jar use **Maven** with the following command in PowerShell: `mvn clean package`.
 
-**Definición guiada**:
+To run the .jar use: `java -jar nombre.jar`
 
-1. Ejecutamos `launcher.bat` desde una consola como administrador ubicada en `DataBase\apiDinamica`.
-2. Seleccionamos la opción correspondiente, según queramos remoto o local.
-3. Introducimos las valores de cada variable según las solicite, esto creará las variables de entorno.
-4. Automáticamente, `launcher.bat`lanzará el .jar correspondiente a la modalidad que hayamos seleccionado.
+**Guided configuration**:
 
-#### Con estos dos pasos se puede configurar de manera sencilla el flujo de datos.
+1. Run `launcher.bat` from a console as administrator in `DataBase\apiDinamica`.
+2. Choose the option for remote or local.
+3. Enter the values for each variable as prompted; this will create the environment variables.
+4. `launcher.bat` will automatically start the .jar for the option you selected.
 
-#### Datos estáticos del juego
+#### With these two steps you can easily configure the data flow.
 
-Existen datos que el juego debe de tener en un inicio para poder jugarse (los critterons, las habitaciones y las marks). Por ello, para facilitar la subida de estos datos, está el proyecto "DataUploader". Lo que tendremos que hacer en este es ejecutar el .jar dependiendo de lo que queramos conseguir. Tendremos que pasarle dos parametros:
-  
-  - El primero tomará los valores de critteron/rooms/marks. De esta manera subiremos los datos del tipo seleccionado.
-  - El segundo parametro será el inicio de la llamada http. Es decir definir donde esta alojada la API.
+#### Static Game Data
 
-Un ejemplo podría ser:
+Some data must exist at the start for the game to be playable (critterons, rooms, and marks). To make uploading this data easier, there is the "DataUploader" project. In it you need to run the .jar depending on what you want to achieve. You must pass two parameters:
+
+  - The first takes the values critteron/rooms/marks. This uploads data of the selected type.
+  - The second parameter is the start of the HTTP request URL, i.e. where the API is hosted.
+
+An example:
 
  java -jar target/dataupload-1.0-SNAPSHOT.jar rooms http://localhost:8080
 
 
-## Llamadas principales a la API
+## Main API Endpoints
 
-Entre las principales llamadas que se encuentran disponibles en la API podemos encontrar las que se encuentran en la lista blanca:
+Among the main endpoints available in the API are those in the allowlist:
 
-**Autenticación y Registro**:
-  - POST /api/v1/newUser: Permite registrar nuevos usuarios 
-  - GET /api/v1/login: Autentica a los usuarios y devuelve un token JWT
-  - GET /api/v1/token: Genera un token de autenticación
+**Authentication and Registration**:
+  - POST /api/v1/newUser: Registers new users
+  - GET /api/v1/login: Authenticates users and returns a JWT token
+  - GET /api/v1/token: Generates an authentication token
 
-**Información del Juego**:
-  - GET /api/v1/gameinfo: Obtiene la información general del juego
-  - GET /api/v1/userinfo: Obtiene información general de los usuarios
+**Game Information**:
+  - GET /api/v1/gameinfo: Gets general game information
+  - GET /api/v1/userinfo: Gets general user information
 
-**Gestión de Usuarios**:
-  - GET /api/v1/user: Lista todos los usuarios 
-  - GET /api/v1/user/{id}: Obtiene información específica de un usuario
-  - GET /api/v1/userTop: Devuelve el top 3 de usuarios
-  - GET /api/v1/userTopFriends/{id}: Obtiene el top 3 de amigos de un usuario
+**User Management**:
+  - GET /api/v1/user: Lists all users
+  - GET /api/v1/user/{id}: Gets information for a specific user
+  - GET /api/v1/userTop: Returns the top 3 users
+  - GET /api/v1/userTopFriends/{id}: Gets the top 3 friends of a user
 
-**Sistema de Amigos**:
-  - PATCH /api/v1/userPending/{id}: Gestiona solicitudes de amistad pendientes
-  - PATCH /api/v1/userSent/{id}: Gestiona solicitudes de amistad enviadas
-  - DELETE /api/v1/user/removeFriend/{id}: Elimina un amigo
-  - DELETE /api/v1/user/removeFriendPending/{id}: Elimina una solicitud pendiente
-  - DELETE /api/v1/user/removeFriendSent/{id}: Elimina una solicitud enviada
+**Friends System**:
+  - PATCH /api/v1/userPending/{id}: Manages pending friend requests
+  - PATCH /api/v1/userSent/{id}: Manages sent friend requests
+  - DELETE /api/v1/user/removeFriend/{id}: Removes a friend
+  - DELETE /api/v1/user/removeFriendPending/{id}: Removes a pending request
+  - DELETE /api/v1/user/removeFriendSent/{id}: Removes a sent request
 
-**Gestión de Critterons**:
-  - POST /api/v1/critteron: Crea un nuevo critteron
-  - GET /api/v1/critteron: Lista todos los critterons
-  - GET /api/v1/critteron/{id}: Obtiene información de un critteron específico
-  - PUT /api/v1/critteron: Actualiza un critteron
-  - DELETE /api/v1/critteron/{id}: Elimina un critteron
+**Critteron Management**:
+  - POST /api/v1/critteron: Creates a new critteron
+  - GET /api/v1/critteron: Lists all critterons
+  - GET /api/v1/critteron/{id}: Gets information for a specific critteron
+  - PUT /api/v1/critteron: Updates a critteron
+  - DELETE /api/v1/critteron/{id}: Deletes a critteron
 
-**Gestión de Habitaciones**:
-  - POST /api/v1/room: Crea una nueva habitación
-  - GET /api/v1/room: Lista todas las habitaciones
-  - GET /api/v1/room/{id}: Obtiene información de una habitación específica
-  - PUT /api/v1/room: Actualiza una habitación
-  - DELETE /api/v1/room/{id}: Elimina una habitación
+**Room Management**:
+  - POST /api/v1/room: Creates a new room
+  - GET /api/v1/room: Lists all rooms
+  - GET /api/v1/room/{id}: Gets information for a specific room
+  - PUT /api/v1/room: Updates a room
+  - DELETE /api/v1/room/{id}: Deletes a room
 
-**Gestión de Marcas**:
-  - POST /api/v1/mark: Crea una nueva marca
-  - GET /api/v1/mark: Lista todas las marcas
-  - GET /api/v1/mark/{id}: Obtiene información de una marca específica
-  - PUT /api/v1/mark: Actualiza una marca
-  - DELETE /api/v1/mark/{id}: Elimina una marca
+**Mark Management**:
+  - POST /api/v1/mark: Creates a new mark
+  - GET /api/v1/mark: Lists all marks
+  - GET /api/v1/mark/{id}: Gets information for a specific mark
+  - PUT /api/v1/mark: Updates a mark
+  - DELETE /api/v1/mark/{id}: Deletes a mark
 
-**Recompensas y Progreso**:
-  - POST /api/v1/gameinfo/weekRewards: Actualiza las recompensas semanales
-  - POST /api/v1/gameinfo/weekRewards/{day}: Actualiza las recompensas de un día específico 
-  - PATCH /api/v1/user/{id}: Actualiza campos específicos de un usuario
+**Rewards and Progress**:
+  - POST /api/v1/gameinfo/weekRewards: Updates weekly rewards
+  - POST /api/v1/gameinfo/weekRewards/{day}: Updates rewards for a specific day
+  - PATCH /api/v1/user/{id}: Updates specific fields of a user
 
-Cada una de estas llamadas está diseñada para manejar operaciones específicas del juego, siguiendo los principios RESTful. Las llamadas que no están en la lista blanca requieren autenticación mediante un token JWT válido en el encabezado de la petición.
+Each of these endpoints is designed to handle specific game operations, following RESTful principles. Endpoints not in the allowlist require authentication with a valid JWT token in the request header.
